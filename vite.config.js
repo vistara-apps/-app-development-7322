@@ -3,10 +3,6 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    host: true,
-    port: 3000
-  },
   define: {
     global: 'globalThis',
   },
@@ -14,5 +10,8 @@ export default defineConfig({
     alias: {
       buffer: 'buffer',
     },
+  },
+  optimizeDeps: {
+    include: ['buffer'],
   },
 })
